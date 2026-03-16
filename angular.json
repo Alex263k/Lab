@@ -29,11 +29,32 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
+              
+
+
               {
-                "glob": "**/*",
-                "input": "src/assets",
-                "output": "assets"
+              "glob": "**/*",
+              "input": "src/assets",
+              "output": "assets"
+              },
+              {
+              "glob": "**/*.svg",
+              "input": "node_modules/ionicons/dist/ionicons/svg",
+              "output": "./svg"
+              },
+              {
+              "glob": "manifest.webmanifest",
+              "input": "public",
+              "output": "./"
+              },
+              {
+              "glob": "**/*",
+              "input": "public/icons",
+              "output": "./icons"
               }
+
+
+
             ],
             "styles": ["src/global.scss", "src/theme/variables.scss"],
             "scripts": [],
@@ -59,7 +80,8 @@
                   "with": "src/environments/environment.prod.ts"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "serviceWorker": "ngsw-config.json"
             },
             "development": {
               "optimization": false,
@@ -129,7 +151,10 @@
     }
   },
   "cli": {
-    "schematicCollections": ["@ionic/angular-toolkit"]
+    "schematicCollections": [
+      "@ionic/angular-toolkit"
+    ],
+    "analytics": "d2731a51-9bb5-4e34-80fd-2cbca494c36b"
   },
   "schematics": {
     "@ionic/angular-toolkit:component": {
